@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Personal Expense Tracker</title>
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+</head>
+<body data-page="dashboard">
+  <div class="app-shell">
+    <header id="app-header"></header>
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 id="greeting" class="page-title">Hello</h1>
+          <p id="stat-mom" class="page-subtitle"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <label for="dash-month" class="sr-only">Select month</label>
+          <input id="dash-month" class="input" type="month" style="width:auto;" />
+          <button id="dash-add-btn" type="button" class="btn btn-primary" title="Shortcut: N">+ Add</button>
+        </div>
+      </div>
+
+      <div id="budget-warning-banner" class="alert alert-warning" role="status" hidden>
+        <span id="budget-warning-text"></span>
+        <button id="dismiss-warning-btn" type="button" class="btn btn-secondary btn-sm">Dismiss</button>
+      </div>
+
+      <section class="grid grid-3" aria-label="Monthly summary">
+        <div class="card">
+          <div class="stat-label">Income</div>
+          <div id="stat-income" class="stat-value tabular-nums text-income">—</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Spent</div>
+          <div id="stat-spent" class="stat-value tabular-nums text-expense">—</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Saved (Savings Rate)</div>
+          <div id="stat-saved" class="stat-value tabular-nums">—</div>
+        </div>
+      </section>
+
+      <section class="grid grid-2" style="margin-top:16px;">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Spending by category</h2>
+            <a href="/pages/reports.html">Full report →</a>
+          </div>
+          <div style="height:240px;margin-bottom:12px;">
+            <canvas id="dash-donut" aria-label="Spending by category donut chart"></canvas>
+          </div>
+          <div id="dash-share-list" class="table-wrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Budget used</h2>
+            <a href="/pages/budgets.html">Edit budgets →</a>
+          </div>
+          <div id="dash-budget-list"></div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:16px;">
+        <div class="card-header">
+          <h2 class="card-title">Recent transactions (last 5)</h2>
+          <a href="/pages/transactions.html">View all →</a>
+        </div>
+        <div id="dash-empty" class="empty-state" hidden>
+          <p>No transactions yet this month.</p>
+          <button id="empty-add-btn" type="button" class="btn btn-primary">Add your first expense</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Note</th>
+                <th class="num">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="dash-recent-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <button id="mobile-add-btn" type="button" class="mobile-fab" aria-label="Add transaction">+</button>
+  </div>
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

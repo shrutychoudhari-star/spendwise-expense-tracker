@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categories — Personal Expense Tracker</title>
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header id="app-header"></header>
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Categories</h1>
+          <p class="page-subtitle">Add custom categories or archive categories you no longer use</p>
+        </div>
+      </div>
+
+      <section class="card" style="margin-bottom:16px;">
+        <h2 class="card-title" style="margin-bottom:12px;">Add Category</h2>
+        <form id="category-create-form" class="form-row" style="align-items:end;">
+          <div class="field">
+            <label for="cat-name">Name</label>
+            <input id="cat-name" class="input" type="text" maxlength="60" required placeholder="e.g. Subscriptions" />
+          </div>
+          <div class="field">
+            <label for="cat-type">Type</label>
+            <select id="cat-type" class="select">
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cat-color">Color</label>
+            <input id="cat-color" class="input" type="color" value="#0F766E" style="height:42px;padding:4px;" />
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary">Add category</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th class="num">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="categories-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/categories.js"></script>
+</body>
+</html>

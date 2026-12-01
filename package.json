@@ -1,0 +1,38 @@
+{
+  "name": "personal-expense-tracker",
+  "version": "1.0.0",
+  "description": "Private Personal Expense Tracker with category percentage reports and monthly budgets",
+  "main": "server/src/server.js",
+  "scripts": {
+    "start": "node server/src/server.js",
+    "dev": "node --watch server/src/server.js",
+    "migrate": "node server/migrations/run.js",
+    "seed": "node server/seeds/demoSeed.js",
+    "lint": "eslint server/src client/js",
+    "test": "jest --runInBand",
+    "test:unit": "jest server/tests/unit",
+    "test:integration": "jest server/tests/integration --runInBand"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "mysql2": "^3.11.5",
+    "winston": "^3.17.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "eslint": "^9.16.0",
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  }
+}

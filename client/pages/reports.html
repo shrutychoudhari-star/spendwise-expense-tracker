@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports — Personal Expense Tracker</title>
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header id="app-header"></header>
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Percentage Reports</h1>
+          <p class="page-subtitle">Category share, budget usage, savings rate, and 6-month trend</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <label for="report-period" class="sr-only">Report period</label>
+          <select id="report-period" class="select" style="width:auto;">
+            <option value="this_month">This month</option>
+            <option value="last_month">Last month</option>
+            <option value="custom">Custom range</option>
+          </select>
+          <button id="export-csv-btn" type="button" class="btn btn-secondary">Export CSV</button>
+        </div>
+      </div>
+
+      <div id="custom-range-fields" class="card" style="margin-bottom:16px;" hidden>
+        <div class="form-row" style="align-items:end;">
+          <div class="field">
+            <label for="report-from">From</label>
+            <input id="report-from" class="input" type="date" />
+          </div>
+          <div class="field">
+            <label for="report-to">To</label>
+            <input id="report-to" class="input" type="date" />
+          </div>
+        </div>
+        <button id="apply-custom-btn" type="button" class="btn btn-primary" style="margin-top:12px;">Apply range</button>
+      </div>
+
+      <section class="grid grid-3" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="stat-label">Income</div>
+          <div id="rep-income" class="stat-value tabular-nums text-income">—</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Expenses</div>
+          <div id="rep-expenses" class="stat-value tabular-nums text-expense">—</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Savings Rate</div>
+          <div id="rep-savings-rate" class="stat-value tabular-nums">—</div>
+        </div>
+      </section>
+
+      <section class="grid grid-2" style="margin-bottom:16px;">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:12px;">Category Share</h2>
+          <div style="height:260px;">
+            <canvas id="report-donut" aria-label="Category share chart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:12px;">6-Month Trend</h2>
+          <div style="height:260px;">
+            <canvas id="report-trend-chart" aria-label="Six month income vs expense chart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-bottom:16px;">
+        <h2 class="card-title" style="margin-bottom:12px;">Category Breakdown &amp; Budget Usage</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th class="num">Spent</th>
+                <th class="num">Share %</th>
+                <th class="num">Budget</th>
+                <th class="num">Used %</th>
+              </tr>
+            </thead>
+            <tbody id="report-category-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title" style="margin-bottom:12px;">Monthly Trend Summary</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th class="num">Income</th>
+                <th class="num">Expenses</th>
+                <th class="num">Saved</th>
+                <th class="num">Savings Rate</th>
+              </tr>
+            </thead>
+            <tbody id="report-trend-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/reports.js"></script>
+</body>
+</html>

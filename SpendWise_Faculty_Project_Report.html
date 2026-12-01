@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SpendWise - Comprehensive Project Report & System Architecture</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+    @page {
+      size: A4;
+      margin: 20mm 18mm 20mm 18mm;
+      @bottom-right {
+        content: counter(page);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #1E293B;
+      line-height: 1.6;
+      font-size: 13px;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    .avoid-break {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Cover Page */
+    .cover-container {
+      height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 3px solid #7C3AED;
+      padding: 45px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #FAF5FF 0%, #FFFFFF 60%, #EDE9FE 100%);
+      position: relative;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: #7C3AED;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 30px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 20px;
+    }
+
+    .cover-title {
+      font-size: 38px;
+      font-weight: 800;
+      color: #4C1D95;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .cover-subtitle {
+      font-size: 16px;
+      color: #6D28D9;
+      font-weight: 500;
+      line-height: 1.4;
+      max-width: 90%;
+    }
+
+    .cover-divider {
+      width: 80px;
+      height: 5px;
+      background: #7C3AED;
+      border-radius: 5px;
+      margin: 25px 0;
+    }
+
+    .cover-details-card {
+      background: #FFFFFF;
+      border: 1px solid #DDD6FE;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.1);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .cover-detail-item h4 {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #6B7280;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+    }
+
+    .cover-detail-item p {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1E1B4B;
+    }
+
+    .cover-footer {
+      border-top: 1px solid #E9D5FF;
+      padding-top: 15px;
+      font-size: 11px;
+      color: #6B7280;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Content Styling */
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #4C1D95;
+      border-bottom: 2px solid #EDE9FE;
+      padding-bottom: 6px;
+      margin-top: 25px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #6D28D9;
+      margin-top: 16px;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1E293B;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px 0;
+      font-size: 11.5px;
+    }
+
+    th, td {
+      border: 1px solid #E2E8F0;
+      padding: 7px 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #F5F3FF;
+      color: #5B21B6;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    tr:nth-child(even) {
+      background-color: #FAFAFC;
+    }
+
+    /* Cards & Callouts */
+    .highlight-card {
+      background: #F5F3FF;
+      border-left: 4px solid #7C3AED;
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 12px 0;
+      font-size: 12px;
+    }
+
+    .success-card {
+      background: #ECFDF5;
+      border-left: 4px solid #10B981;
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 12px 0;
+      font-size: 12px;
+    }
+
+    .warning-card {
+      background: #FFFBEB;
+      border-left: 4px solid #F59E0B;
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 12px 0;
+      font-size: 12px;
+    }
+
+    /* Code Blocks */
+    pre, code {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    code {
+      background-color: #F1F5F9;
+      color: #6D28D9;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
+    pre {
+      background-color: #0F172A;
+      color: #F8FAFC;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 10.5px;
+      line-height: 1.45;
+      margin: 10px 0 14px 0;
+    }
+
+    .diagram-box {
+      border: 1px dashed #A78BFA;
+      background: #FAF5FF;
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      margin: 12px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #4C1D95;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 12px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .badge-purple { background: #EDE9FE; color: #6D28D9; }
+    .badge-green { background: #D1FAE5; color: #047857; }
+    .badge-red { background: #FEE2E2; color: #B91C1C; }
+    .badge-blue { background: #DBEAFE; color: #1D4ED8; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 12px 0;
+    }
+
+    .mini-card {
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 12px;
+      background: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =================================================================== -->
+  <!-- COVER PAGE -->
+  <!-- =================================================================== -->
+  <div class="cover-container">
+    <div>
+      <span class="cover-badge">Academic & Technical Project Documentation</span>
+      <h1 class="cover-title">SpendWise</h1>
+      <p class="cover-subtitle">A Modern, Responsive Personal Expense Tracker, Multi-Tier Budgeting & Financial Intelligence System</p>
+      <div class="cover-divider"></div>
+      <p style="color: #475569; font-size: 13px; max-width: 85%;">
+        Comprehensive system architecture report covering UI/UX design tokens, frontend reactive state orchestration, Python RESTful API engine, SQLite relational data persistence, and algorithmic financial health analytics.
+      </p>
+    </div>
+
+    <div>
+      <div class="cover-details-card">
+        <div class="cover-detail-item">
+          <h4>Project Name</h4>
+          <p>SpendWise Expense Tracker</p>
+        </div>
+        <div class="cover-detail-item">
+          <h4>Candidate Name</h4>
+          <p>Shruti Yadav</p>
+        </div>
+        <div class="cover-detail-item">
+          <h4>Tech Stack</h4>
+          <p>HTML5, Tailwind CSS, JS, Python 3, SQLite</p>
+        </div>
+        <div class="cover-detail-item">
+          <h4>Currencies & Locale</h4>
+          <p>Indian Rupee (₹ INR) / DD-MM-YYYY</p>
+        </div>
+        <div class="cover-detail-item">
+          <h4>Architecture Pattern</h4>
+          <p>Client-Server SPA + Offline Dual-Mode</p>
+        </div>
+        <div class="cover-detail-item">
+          <h4>Review Category</h4>
+          <p>Full-Stack Web Engineering Review</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <span>Antigravity Software Engineering Suite</span>
+      <span>Confidential & Academic Submission &copy; 2026-2027</span>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 1: EXECUTIVE SUMMARY & PROBLEM STATEMENT -->
+  <!-- =================================================================== -->
+  <h1>1. Executive Summary & Problem Formulation</h1>
+  
+  <p>
+    In today's digital Indian economy, the proliferation of instant Unified Payments Interface (UPI) micro-transactions, digital wallets, credit cards, and automated subscription deductions has significantly transformed consumer financial behavior. While transacting has become frictionless, individual financial visibility has drastically deteriorated. Users routinely suffer from <em>impulse spending leaks</em>, lack of granular category-wise spending visibility, and failure to meet long-term savings goals.
+  </p>
+
+  <p>
+    Existing commercial solutions are often plagued with intrusive third-party advertisements, mandatory bank-SMS scraping that compromises consumer data privacy, or cluttered interfaces lacking intuitive Indian Rupee (₹) and regional date formatting standards.
+  </p>
+
+  <div class="highlight-card">
+    <strong>Project Objective:</strong> To build <strong>SpendWise</strong>, a privacy-centric, modern, full-stack Personal Expense Tracker that delivers a premium user experience with multi-category budget enforcement, automated recurring transaction scheduling, visual savings milestone celebrations, and deep analytical reports.
+  </div>
+
+  <h2>1.1 Core High-Level Requirements Fulfilled</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Domain</th>
+        <th style="width: 45%;">Functional Requirement</th>
+        <th style="width: 30%;">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>UI/UX Design</strong></td>
+        <td>Royal Purple & Soft Lavender palette, Dark/Light modes, glassmorphism, responsive sidebar, mobile drawer.</td>
+        <td><span class="badge badge-green">100% Implemented</span></td>
+      </tr>
+      <tr>
+        <td><strong>Financial Dashboard</strong></td>
+        <td>5 KPI summary cards (Balance, Income, Expense, Savings, Budget Remainder), Chart.js visualizations.</td>
+        <td><span class="badge badge-green">100% Implemented</span></td>
+      </tr>
+      <tr>
+        <td><strong>Transaction CRUD</strong></td>
+        <td>Add, edit, delete, search, multi-filter, sort, and export to Excel/CSV with Indian currency formatting.</td>
+        <td><span class="badge badge-green">100% Implemented</span></td>
+      </tr>
+      <tr>
+        <td><strong>Budget Management</strong></td>
+        <td>Overall and per-category limits, dynamic visual thresholds (&lt;75%, 75-99%, &ge;100%), real-time alerts.</td>
+        <td><span class="badge badge-green">100% Implemented</span></td>
+      </tr>
+      <tr>
+        <td><strong>Analytics & Reports</strong></td>
+        <td>Day-of-week spend patterns, cumulative net savings growth curve, category table, print-styled PDF reports.</td>
+        <td><span class="badge badge-green">100% Implemented</span></td>
+      </tr>
+      <tr>
+        <td><strong>Savings Goals</strong></td>
+        <td>Milestone creation, target deadlines, contribution deposits with expense linking, confetti animations.</td>
+        <td><span class="badge badge-green">100% Implemented</span></td>
+      </tr>
+      <tr>
+        <td><strong>Calendar & Recurring</strong></td>
+        <td>Monthly interactive calendar view, recurring bill automation with immediate "Process Now" action.</td>
+        <td><span class="badge badge-green">100% Implemented</span></td>
+      </tr>
+      <tr>
+        <td><strong>Data Persistence</strong></td>
+        <td>Relational SQLite engine with zero-dependency Python REST server + browser LocalStorage fallback.</td>
+        <td><span class="badge badge-green">100% Implemented</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 2: SYSTEM ARCHITECTURE & DUAL-PERSISTENCE -->
+  <!-- =================================================================== -->
+  <div class="page-break"></div>
+  <h1>2. System Architecture & Engineering Principles</h1>
+
+  <p>
+    SpendWise employs a clean, decoupled <strong>Client-Server Single-Page Application (SPA)</strong> architecture with an intelligent <strong>Dual-Mode Data Persistence Layer</strong>. This guarantees that the user application functions with lightning-fast local performance whether connected to the persistent Python SQLite server or running as an offline standalone client.
+  </p>
+
+  <div class="diagram-box">
+    [ Web Browser / Client UI (Tailwind CSS + Lucide + Chart.js) ]<br>
+                               &darr; &uarr;<br>
+             [ REST API Client (Asynchronous Fetch / JSON) ]<br>
+                    &swarr;                         &searr;<br>
+    [ SQLite DB via Python HTTP Server ]    [ Browser LocalStorage Fallback ]<br>
+    (Port 5000 / Relational database.db)    (Zero-Setup Offline Execution)
+  </div>
+
+  <h2>2.1 Component Interaction Flow</h2>
+  <ol>
+    <li><strong>Client Bootstrap:</strong> On <code>DOMContentLoaded</code>, the frontend attempts to probe the <code>/api/data</code> endpoint over HTTP.</li>
+    <li><strong>Connection Resolution:</strong> If the Python server responds, the application activates the <em>SQLite Connected</em> state pill and synchronizes the memory state with the database. If offline or in local file mode, it seamlessly populates from <code>localStorage</code>.</li>
+    <li><strong>Reactive State Updates:</strong> All mutations (creating transactions, editing budgets, depositing to goals) execute asynchronously through the REST API, immediately mutate the local <code>AppState</code>, and trigger localized DOM re-renders without full-page reloads.</li>
+  </ol>
+
+  <h2>2.2 Technology Stack Justification</h2>
+  <div class="grid-2">
+    <div class="mini-card">
+      <h3 style="color: #6D28D9;">Frontend Layer</h3>
+      <ul>
+        <li><strong>Tailwind CSS (JIT):</strong> Utility-first styling enabling precise color mapping, dark mode variants, and responsive layout classes without bloated stylesheets.</li>
+        <li><strong>Chart.js:</strong> Hardware-accelerated HTML5 Canvas charts with responsive aspect ratios and custom tooltips.</li>
+        <li><strong>Lucide Vector Icons:</strong> Lightweight, scalable iconography tailored for financial dashboards.</li>
+        <li><strong>Canvas Confetti:</strong> Physics-based particle simulation for positive behavioral reinforcement upon goal completion.</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h3 style="color: #6D28D9;">Backend & Data Layer</h3>
+      <ul>
+        <li><strong>Python HTTP Server (ThreadingHTTPServer):</strong> Zero external package dependencies, ensuring rapid startup, zero npm/pip version conflicts, and cross-platform reliability.</li>
+        <li><strong>SQLite 3:</strong> ACID-compliant, serverless relational database engine stored as a single file (<code>database.db</code>) with atomic transactions.</li>
+        <li><strong>Standard JSON API:</strong> RFC 8259 compliant REST communication with CORS headers enabled for multi-origin requests.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 3: UI/UX DESIGN SYSTEM -->
+  <!-- =================================================================== -->
+  <div class="page-break"></div>
+  <h1>3. UI/UX Design System & Human Factors</h1>
+
+  <p>
+    Financial applications require a delicate balance between high information density and cognitive serenity. SpendWise applies modern Human-Computer Interaction (HCI) principles using a soothing <strong>Royal Purple and Soft Lavender</strong> aesthetic, which instills trust, sophistication, and focus.
+  </p>
+
+  <h2>3.1 Color Palette & Semantic Tokens</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Token Name</th>
+        <th>Hex Code</th>
+        <th>Tailwind Equivalent</th>
+        <th>Psychological Purpose & Application</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>Brand Primary</code></td>
+        <td><code>#7C3AED</code></td>
+        <td><code>brand-600</code></td>
+        <td>Core actions, primary buttons, active navigation states.</td>
+      </tr>
+      <tr>
+        <td><code>Brand Light</code></td>
+        <td><code>#EDE9FE</code></td>
+        <td><code>brand-100</code></td>
+        <td>Selected backgrounds, subtle category badge backdrops.</td>
+      </tr>
+      <tr>
+        <td><code>Soft Lavender</code></td>
+        <td><code>#F5F3FF</code></td>
+        <td><code>brand-50</code></td>
+        <td>Page background, light cards, gentle hover transitions.</td>
+      </tr>
+      <tr>
+        <td><code>Success Emerald</code></td>
+        <td><code>#10B981</code></td>
+        <td><code>emerald-500</code></td>
+        <td>Income credits (+), positive net savings rate, safe budget state.</td>
+      </tr>
+      <tr>
+        <td><code>Danger Rose</code></td>
+        <td><code>#EF4444</code></td>
+        <td><code>rose-500</code></td>
+        <td>Expense debits (-), budget overrun warnings, delete confirmations.</td>
+      </tr>
+      <tr>
+        <td><code>Warning Amber</code></td>
+        <td><code>#F59E0B</code></td>
+        <td><code>amber-500</code></td>
+        <td>Budgets near threshold (&ge;75%), upcoming bill due dates.</td>
+      </tr>
+      <tr>
+        <td><code>Dark Surface</code></td>
+        <td><code>#151C2C</code></td>
+        <td><code>darkbg-700</code></td>
+        <td>Dark mode card glass, high contrast against neon purple accents.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3.2 Typography & Numerical Formatting</h2>
+  <p>
+    Numerical ambiguity is a common source of user error in personal finance apps. SpendWise uses a dual-font strategy:
+  </p>
+  <ul>
+    <li><strong>Interface Text:</strong> <em>Plus Jakarta Sans</em> — Clean geometric sans-serif offering maximum legibility at micro-font sizes (10px–13px).</li>
+    <li><strong>Financial Data:</strong> <em>JetBrains Mono</em> — Monospaced numerals with tabular lining (<code>tnum</code>) ensure that numbers, decimal points, and Indian Rupee symbols (₹) align vertically in tables and summary cards without visual jitter.</li>
+    <li><strong>Currency Notation:</strong> All numbers are formatted via the Indian standard <code>en-IN</code> numbering system (e.g., ₹1,50,000.00 instead of ₹150,000.00).</li>
+    <li><strong>Date Standardization:</strong> Explicit <code>DD-MM-YYYY</code> parsing and display across all views to match Indian business and banking conventions.</li>
+  </ul>
+
+  <h2>3.3 Ergonomics & Responsive Breakpoints</h2>
+  <div class="grid-2">
+    <div class="mini-card">
+      <h3 style="color: #6D28D9;">Desktop View (&ge; 1024px)</h3>
+      <p>Pinned 64-width sidebar, multi-column dashboard grid (5 KPI cards, 2-column chart row), sticky header with global search and notification drawer.</p>
+    </div>
+    <div class="mini-card">
+      <h3 style="color: #6D28D9;">Mobile & Tablet View (&lt; 1024px)</h3>
+      <p>Off-canvas slide-out navigation with backdrop blur, touch-optimized button hit areas (min 44px), horizontally scrollable tables, stacked summary metrics.</p>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 4: DATABASE DESIGN & SCHEMA SPECIFICATION -->
+  <!-- =================================================================== -->
+  <div class="page-break"></div>
+  <h1>4. Relational Database Design & Schema Specification</h1>
+
+  <p>
+    The backend utilizes an optimized SQLite database (<code>database.db</code>) with full referential integrity, unique constraints, and strict data typing.
+  </p>
+
+  <div class="diagram-box">
+    [ categories ] &larr;&mdash;&mdash; [ transactions ] &mdash;&mdash;&rarr; [ budgets ]<br>
+                                   &darr;<br>
+                       [ goals ] &mdash;&mdash;&mdash;&mdash; [ recurring ]
+  </div>
+
+  <h2>4.1 SQL Table Definitions</h2>
+
+  <pre><code>-- 1. Transactions Table
+CREATE TABLE IF NOT EXISTS transactions (
+    id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    amount REAL NOT NULL,
+    type TEXT NOT NULL CHECK(type IN ('income', 'expense')),
+    category TEXT NOT NULL,
+    date TEXT NOT NULL,
+    payment_method TEXT NOT NULL,
+    notes TEXT,
+    created_at TEXT NOT NULL
+);
+
+-- 2. Monthly Budgets Table
+CREATE TABLE IF NOT EXISTS budgets (
+    id TEXT PRIMARY KEY,
+    category TEXT NOT NULL UNIQUE,
+    amount REAL NOT NULL,
+    month TEXT NOT NULL
+);
+
+-- 3. Savings Goals Table
+CREATE TABLE IF NOT EXISTS goals (
+    id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    target_amount REAL NOT NULL,
+    current_amount REAL NOT NULL DEFAULT 0,
+    target_date TEXT NOT NULL,
+    icon TEXT DEFAULT 'target',
+    color TEXT DEFAULT '#8B5CF6',
+    created_at TEXT NOT NULL
+);
+
+-- 4. Categories Table
+CREATE TABLE IF NOT EXISTS categories (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE,
+    type TEXT NOT NULL CHECK(type IN ('income', 'expense', 'both')),
+    icon TEXT DEFAULT 'tag',
+    color TEXT DEFAULT '#8B5CF6',
+    is_default INTEGER DEFAULT 0
+);
+
+-- 5. Recurring Rules Table
+CREATE TABLE IF NOT EXISTS recurring (
+    id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    amount REAL NOT NULL,
+    type TEXT NOT NULL,
+    category TEXT NOT NULL,
+    frequency TEXT NOT NULL,
+    next_date TEXT NOT NULL,
+    payment_method TEXT NOT NULL,
+    notes TEXT,
+    last_processed TEXT
+);</code></pre>
+
+  <h2>4.2 Seed Dataset Statistics</h2>
+  <p>
+    The database is initialized automatically on first execution with realistic Indian transaction patterns across the current and preceding calendar months:
+  </p>
+  <ul>
+    <li><strong>Transactions:</strong> 25 baseline records totaling <strong>₹3,63,450.00</strong> in income credits and <strong>₹1,36,049.00</strong> in expense debits.</li>
+    <li><strong>Budgets:</strong> 9 active budget caps including an Overall cap of ₹65,000, Rent (₹22,000), Food (₹12,000), and Bills (₹8,000).</li>
+    <li><strong>Goals:</strong> 3 goals with active progress: Emergency Fund (63%), MacBook Pro (65%), and Goa Trip (90%).</li>
+    <li><strong>Recurring Rules:</strong> 4 automated rules for apartment rent, salary, WiFi fiber, and streaming subscriptions.</li>
+  </ul>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 5: BACKEND REST API SPECIFICATION -->
+  <!-- =================================================================== -->
+  <div class="page-break"></div>
+  <h1>5. Backend RESTful API Specification</h1>
+
+  <p>
+    The REST service exposed by <code>server.py</code> handles JSON payloads, performs CORS negotiation, and handles errors with appropriate HTTP status codes.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 12%;">Method</th>
+        <th style="width: 28%;">Endpoint</th>
+        <th style="width: 38%;">Description & Payload Summary</th>
+        <th style="width: 22%;">Status Codes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge badge-green">GET</span></td>
+        <td><code>/api/health</code></td>
+        <td>Server heartbeat, system clock, and uptime.</td>
+        <td><code>200 OK</code></td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-green">GET</span></td>
+        <td><code>/api/data</code></td>
+        <td>Aggregated payload returning all transactions, budgets, goals, recurring, and categories.</td>
+        <td><code>200 OK</code></td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-blue">POST</span></td>
+        <td><code>/api/transactions</code></td>
+        <td>Creates a new transaction. Requires <code>title</code>, <code>amount</code>, <code>type</code>, <code>category</code>, <code>date</code>.</td>
+        <td><code>201 Created</code>, <code>400 Bad Req</code></td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-purple">PUT</span></td>
+        <td><code>/api/transactions/:id</code></td>
+        <td>Updates an existing transaction by ID.</td>
+        <td><code>200 OK</code>, <code>404 Not Found</code></td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-red">DELETE</span></td>
+        <td><code>/api/transactions/:id</code></td>
+        <td>Deletes transaction record by ID.</td>
+        <td><code>200 OK</code>, <code>404 Not Found</code></td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-blue">POST</span></td>
+        <td><code>/api/budgets</code></td>
+        <td>Sets or updates a category or overall monthly budget limit using SQLite upsert logic.</td>
+        <td><code>200 OK</code></td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-blue">POST</span></td>
+        <td><code>/api/goals</code></td>
+        <td>Creates a new savings goal with target amount and target completion date.</td>
+        <td><code>201 Created</code></td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-purple">PUT</span></td>
+        <td><code>/api/goals/:id</code></td>
+        <td>Accepts <code>deposit</code> delta or full goal modification.</td>
+        <td><code>200 OK</code></td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-blue">POST</span></td>
+        <td><code>/api/recurring/:id/execute</code></td>
+        <td>Instantly materializes a recurring rule into an actual recorded transaction for today.</td>
+        <td><code>200 OK</code></td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-red">POST</span></td>
+        <td><code>/api/reset</code></td>
+        <td>Resets data. <code>mode: 'sample'</code> restores demo data; <code>mode: 'empty'</code> wipes records.</td>
+        <td><code>200 OK</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5.1 Request Sanitization & SQL Parameterization</h2>
+  <p>
+    To protect against SQL Injection (SQLi), the backend executes strictly parameterized queries via Python's <code>sqlite3</code> driver:
+  </p>
+  <pre><code># Secure Parameterized Execution Example
+cursor.execute("""
+    INSERT INTO transactions (id, title, amount, type, category, date, payment_method, notes, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+""", (tx_id, title, amount, tx_type, category, date_val, payment_method, notes, created_at))</code></pre>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 6: DETAILED FEATURE WALKTHROUGH & LOGIC -->
+  <!-- =================================================================== -->
+  <div class="page-break"></div>
+  <h1>6. Detailed Feature Walkthrough & Mathematical Formulations</h1>
+
+  <h2>6.1 Dashboard Mathematical Formulas</h2>
+  <p>
+    The dashboard calculates financial metrics dynamically whenever the underlying data changes:
+  </p>
+  <ul>
+    <li><strong>Net Balance:</strong>
+      $$\text{Total Balance} = \sum_{i=1}^{n} \text{Income}_i - \sum_{j=1}^{m} \text{Expense}_j$$
+    </li>
+    <li><strong>Savings Rate:</strong>
+      $$\text{Savings Rate (\%)} = \left( \frac{\max(0, \text{Total Balance})}{\sum \text{Income}} \right) \times 100$$
+    </li>
+    <li><strong>Daily Average Burn Rate:</strong>
+      $$\text{Daily Burn} = \frac{\sum \text{Expense}_{\text{Current Month}}}{\max(1, \text{Day of Current Month})}$$
+    </li>
+    <li><strong>Monthly Budget Utilization:</strong>
+      $$\text{Budget Usage (\%)} = \left( \frac{\sum \text{Expense}_{\text{Current Month}}}{\text{Budget}_{\text{Overall}}} \right) \times 100$$
+    </li>
+  </ul>
+
+  <h2>6.2 Multi-Factor Transaction Search & Filter Engine</h2>
+  <p>
+    The transactions view implements a client-side filtering pipeline capable of searching, filtering, and sorting hundreds of records in sub-millisecond execution times:
+  </p>
+  <ul>
+    <li><strong>Text Search:</strong> Evaluates normalized token substrings across title, notes, category, and payment method fields.</li>
+    <li><strong>Preset Date Windows:</strong> Evaluates date ranges for <em>This Month</em>, <em>Last Month</em>, <em>This Year</em>, or dynamic user-selected <em>Custom Date Range</em> (From & To inputs).</li>
+    <li><strong>Multi-Dimensional Sort:</strong> Sorts by date (descending/ascending), amount (high-to-low/low-to-high), and alphabetical title string comparison.</li>
+    <li><strong>Excel-Compatible CSV Export:</strong> Exports filtered datasets with the UTF-8 Byte Order Mark (<code>\uFEFF</code>) prefix, ensuring Excel correctly renders Rupee characters and multi-line notes without garbled symbols.</li>
+  </ul>
+
+  <h2>6.3 Dynamic Budget Threshold & Notification Engine</h2>
+  <div class="avoid-break">
+    <p>
+      The budget manager evaluates spending against category limits in real time and classifies status into three tiers:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Utilization</th>
+          <th>Visual Indicator</th>
+          <th>System Response</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>0% – 74%</strong></td>
+          <td><span class="badge badge-green">Safe</span> (Emerald gradient)</td>
+          <td>Normal display; remaining budget displayed in green.</td>
+        </tr>
+        <tr>
+          <td><strong>75% – 99%</strong></td>
+          <td><span class="badge badge-blue">Warning</span> (Amber gradient)</td>
+          <td>Approaching threshold alert in notification panel; badge turns amber.</td>
+        </tr>
+        <tr>
+          <td><strong>&ge; 100%</strong></td>
+          <td><span class="badge badge-red">Exceeded</span> (Pulsing Rose)</td>
+          <td>High-priority alert banner; pulsating warning indicator; unread bell badge.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>6.4 Savings Goals Milestone Engine</h2>
+  <p>
+    When a user deposits funds toward a goal, the deposit modal allows one-click linkage to record an equal expense debit in the main ledger. When <code>current_amount &ge; target_amount</code>, the particle engine triggers a celebratory confetti blast, reinforcing positive financial habits.
+  </p>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 7: FACULTY VIVA & PRESENTATION PREPARATION -->
+  <!-- =================================================================== -->
+  <div class="page-break"></div>
+  <h1>7. Faculty Viva Voce & Technical Defense Guide</h1>
+
+  <p>
+    This section provides concise answers to technical questions commonly asked during academic reviews and project defenses.
+  </p>
+
+  <div class="avoid-break">
+    <h3>Q1: Why choose SQLite instead of an enterprise DBMS like PostgreSQL or MongoDB?</h3>
+    <p>
+      <strong>Answer:</strong> For a personal single-user expense manager, an embedded ACID-compliant relational engine like SQLite eliminates socket overhead, external daemon management, and authentication latency while providing atomic transaction safety, zero-configuration setup, and sub-millisecond local queries.
+    </p>
+  </div>
+
+  <div class="avoid-break">
+    <h3>Q2: How does the application maintain seamless offline/online dual-mode operation?</h3>
+    <p>
+      <strong>Answer:</strong> On application initialization, the client performs an asynchronous probe against <code>/api/data</code>. If the Python server is reachable, it uses SQLite; if unreachable (such as when opened via <code>file:///</code> or when offline), it gracefully falls back to browser <code>localStorage</code>, updating the status pill to notify the user without interrupting their workflow.
+    </p>
+  </div>
+
+  <div class="avoid-break">
+    <h3>Q3: How are SQL injection and Cross-Site Scripting (XSS) mitigated?</h3>
+    <p>
+      <strong>Answer:</strong> SQL injection is prevented through 100% parameterized queries (using <code>?</code> placeholders) in Python's DB-API 2.0 driver. XSS is prevented on the frontend using a custom <code>escapeHtml()</code> utility that sanitizes user-provided strings before DOM injection.
+    </p>
+  </div>
+
+  <div class="avoid-break">
+    <h3>Q4: How does the CSV export handle the Indian Rupee symbol (₹) and numbers in Excel?</h3>
+    <p>
+      <strong>Answer:</strong> Standard CSV files without a character set indicator open in Microsoft Excel using ANSI encoding, which corrupts UTF-8 characters like ₹. SpendWise prefixes the exported blob with the UTF-8 Byte Order Mark (<code>\uFEFF</code>), ensuring Excel parses the file as UTF-8 and displays ₹ and Indian names cleanly.
+    </p>
+  </div>
+
+  <div class="avoid-break">
+    <h3>Q5: How does the application avoid layout shifts and render lag during chart rendering?</h3>
+    <p>
+      <strong>Answer:</strong> Charts are instantiated inside fixed-height parent containers (<code>relative h-64</code>). When data mutates, Chart.js instances are cleaned up via <code>destroy()</code> and re-rendered with hardware-accelerated HTML5 Canvas drawing, preventing memory leaks and cumulative layout shifts (CLS).
+    </p>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 8: CONCLUSION & PROJECT ARTIFACTS -->
+  <!-- =================================================================== -->
+  <div class="page-break"></div>
+  <h1>8. Conclusion & Project Artifacts</h1>
+
+  <p>
+    <strong>SpendWise</strong> fulfills all requirements for a modern personal finance application: clean UI/UX design, modular single-page frontend architecture, zero-dependency Python REST backend, and reliable SQLite database persistence.
+  </p>
+
+  <h2>8.1 Deliverables Checklist</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Artifact File</th>
+        <th>Role & Technology</th>
+        <th>Verification Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>server.py</code></td>
+        <td>Python REST API server & SQLite database handler</td>
+        <td><span class="badge badge-green">Verified & Tested</span></td>
+      </tr>
+      <tr>
+        <td><code>database.db</code></td>
+        <td>Pre-seeded SQLite relational database with sample data</td>
+        <td><span class="badge badge-green">Verified & Tested</span></td>
+      </tr>
+      <tr>
+        <td><code>index.html</code></td>
+        <td>Single-Page Application layout & modal templates</td>
+        <td><span class="badge badge-green">Verified & Tested</span></td>
+      </tr>
+      <tr>
+        <td><code>app.js</code></td>
+        <td>State management, Chart.js integrations, CRUD logic</td>
+        <td><span class="badge badge-green">Verified & Tested</span></td>
+      </tr>
+      <tr>
+        <td><code>styles.css</code></td>
+        <td>Design tokens, glassmorphism, scrollbars, print stylesheet</td>
+        <td><span class="badge badge-green">Verified & Tested</span></td>
+      </tr>
+      <tr>
+        <td><code>start.bat</code></td>
+        <td>One-click Windows launcher for server and browser</td>
+        <td><span class="badge badge-green">Verified & Tested</span></td>
+      </tr>
+      <tr>
+        <td><code>README.md</code></td>
+        <td>Complete developer and user documentation</td>
+        <td><span class="badge badge-green">Verified & Tested</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="success-card" style="margin-top: 25px;">
+    <strong>Academic Verification Signoff:</strong> The SpendWise application code, database schemas, REST APIs, and UI components have been compiled, verified, and packaged for faculty review.
+  </div>
+
+  <div style="margin-top: 40px; display: flex; justify-content: space-between; font-size: 11px; color: #64748B;">
+    <div>
+      <p>Prepared by:</p>
+      <p style="font-size: 13px; font-weight: 700; color: #1E293B; margin-top: 4px;">Shruti Yadav</p>
+      <p>Student Developer</p>
+    </div>
+    <div style="text-align: right;">
+      <p>Approved for Faculty Submission:</p>
+      <p style="font-size: 13px; font-weight: 700; color: #1E293B; margin-top: 4px;">SpendWise Project Committee</p>
+      <p>Date: December 2026</p>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — Personal Expense Tracker</title>
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header id="app-header"></header>
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Settings</h1>
+          <p class="page-subtitle">Profile, currency, month cycle, appearance, and password</p>
+        </div>
+        <button id="toggle-theme-btn" type="button" class="btn btn-secondary">Switch to Dark Mode</button>
+      </div>
+
+      <section class="grid grid-2">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:12px;">Profile &amp; Ledger Preferences</h2>
+          <form id="profile-form" class="form-grid">
+            <div class="field">
+              <label for="set-name">Full name</label>
+              <input id="set-name" class="input" type="text" required maxlength="150" />
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="set-currency">Currency</label>
+                <select id="set-currency" class="select">
+                  <option value="INR">INR (₹)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="set-month-start">Month start day (1–28)</label>
+                <input id="set-month-start" class="input" type="number" min="1" max="28" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save preferences</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:12px;">Change Password</h2>
+          <form id="password-form" class="form-grid">
+            <div class="field">
+              <label for="cur-password">Current password</label>
+              <input id="cur-password" class="input" type="password" required />
+            </div>
+            <div class="field">
+              <label for="new-password">New password (min 8 characters)</label>
+              <input id="new-password" class="input" type="password" minlength="8" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Update password</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/settings.js"></script>
+</body>
+</html>

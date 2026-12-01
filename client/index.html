@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Expense Tracker — Sign in</title>
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <main class="auth-wrapper">
+    <section id="auth-card" class="card auth-card" aria-labelledby="auth-heading">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <span class="brand-mark">₹</span>
+        <div>
+          <h1 id="auth-heading" style="margin:0;font-size:1.25rem;">Personal Expense Tracker</h1>
+          <p class="text-muted" style="margin:2px 0 0;font-size:0.875rem;">Private ledger &amp; budget insights</p>
+        </div>
+      </div>
+
+      <div id="auth-banner" class="alert alert-warning" hidden></div>
+      <div id="auth-error" class="alert alert-error" role="alert" hidden></div>
+
+      <div class="segmented" style="width:100%;margin-bottom:16px;" role="tablist">
+        <button id="tab-login" type="button" class="active" role="tab" aria-selected="true">Log in</button>
+        <button id="tab-register" type="button" role="tab" aria-selected="false">Register</button>
+      </div>
+
+      <form id="login-form" class="form-grid">
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" class="input" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" class="input" type="password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Log in</button>
+      </form>
+
+      <form id="register-form" class="form-grid" hidden>
+        <div class="field">
+          <label for="reg-name">Full name</label>
+          <input id="reg-name" class="input" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input id="reg-email" class="input" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="reg-password">Password (min 8 characters)</label>
+          <input id="reg-password" class="input" type="password" minlength="8" autocomplete="new-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Create private account</button>
+      </form>
+    </section>
+
+    <section id="onboarding-card" class="card auth-card" hidden aria-labelledby="onboard-heading">
+      <h2 id="onboard-heading" style="margin:0 0 8px;">Welcome! Quick setup</h2>
+      <p class="text-muted" style="margin:0 0 16px;font-size:0.9rem;">
+        Choose your currency, billing start day, and review your default categories.
+      </p>
+      <form id="onboarding-form" class="form-grid">
+        <div class="form-row">
+          <div class="field">
+            <label for="onboard-currency">Currency</label>
+            <select id="onboard-currency" class="select">
+              <option value="INR" selected>INR (₹)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="onboard-month-start">Month start day</label>
+            <input id="onboard-month-start" class="input" type="number" min="1" max="28" value="1" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Default categories seeded</label>
+          <div id="onboarding-categories" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        </div>
+        <div class="field">
+          <label for="onboard-overall-budget">Optional overall monthly budget</label>
+          <input id="onboard-overall-budget" class="input" type="number" min="0" step="0.01" placeholder="e.g. 30000" />
+        </div>
+        <button type="submit" class="btn btn-primary">Finish &amp; open dashboard</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>
